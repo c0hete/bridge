@@ -1,0 +1,33 @@
+{
+  "version": "open-flow.v0",
+  "taskId": "BR-0001",
+  "sessionId": "session-executor-01",
+  "taskClass": "documentation",
+  "actor": {
+    "id": "executor-01",
+    "kind": "executor",
+    "modelProfile": "codex-executor"
+  },
+  "project": {
+    "repoPath": "C:/workspace/example-project",
+    "baseSha": "0123456789abcdef0123456789abcdef01234567",
+    "worktree": "C:/workspace/worktrees/br-0001"
+  },
+  "scope": ["docs/", "tests/"],
+  "status": "INTEGRATED",
+  "semaphore": "blue",
+  "nextActor": "orchestrator",
+  "inputMode": "locked",
+  "writeAuthority": "none",
+  "writeLease": null,
+  "requiredChecks": ["python -m unittest"],
+  "events": [
+    {"id": "evt-01", "type": "task_queued", "at": "2026-08-01T12:00:00Z", "actor": "orchestrator", "from": null, "to": "QUEUED"},
+    {"id": "evt-02", "type": "task_claimed", "at": "2026-08-01T12:01:00Z", "actor": "executor-01", "from": "QUEUED", "to": "CLAIMED"},
+    {"id": "evt-03", "type": "execution_started", "at": "2026-08-01T12:02:00Z", "actor": "executor-01", "from": "CLAIMED", "to": "EXECUTING"},
+    {"id": "evt-04", "type": "self_check_passed", "at": "2026-08-01T12:05:00Z", "actor": "executor-01", "from": "EXECUTING", "to": "SELF_CHECK"},
+    {"id": "evt-05", "type": "handoff_created", "at": "2026-08-01T12:06:00Z", "actor": "executor-01", "from": "SELF_CHECK", "to": "HANDOFF"},
+    {"id": "evt-06", "type": "review_started", "at": "2026-08-01T12:07:00Z", "actor": "reviewer-01", "from": "HANDOFF", "to": "REVIEW"},
+    {"id": "evt-07", "type": "integration_accepted", "at": "2026-08-01T12:08:00Z", "actor": "orchestrator", "from": "REVIEW", "to": "INTEGRATED"}
+  ]
+}
